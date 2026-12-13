@@ -8,12 +8,18 @@
   <p>自動でダウンロードを開始します。</p>
   <script>
     window.addEventListener("DOMContentLoaded", () => {
-      const a = document.createElement("a");
-      a.href = "pack.zip";
-      a.download = "pack.zip";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      const files = ["pack.zip", "KNSB_pack_v6.zip"];
+
+      files.forEach((file, i) => {
+        setTimeout(() => {
+          const a = document.createElement("a");
+          a.href = file;
+          a.download = file;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }, i * 500);
+      });
     });
   </script>
 </body>
