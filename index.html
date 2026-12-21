@@ -6,19 +6,21 @@
 </head>
 <body>
   <p>自動でダウンロードを開始します。</p>
+  <p>始まらない場合はこちら:
+    <a href="pack.zip" download>pack.zip</a> /
+    <a href="KNSB_pack_v6.zip" download>KNSB_pack_v6.zip</a>
+  </p>
   <script>
     window.addEventListener("DOMContentLoaded", () => {
       const files = ["pack.zip", "KNSB_pack_v6.zip"];
 
-      files.forEach((file, i) => {
-        setTimeout(() => {
-          const a = document.createElement("a");
-          a.href = file;
-          a.download = file;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-        }, i * 500);
+      files.forEach((file) => {
+        const a = document.createElement("a");
+        a.href = file;
+        a.download = file;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
       });
     });
   </script>
